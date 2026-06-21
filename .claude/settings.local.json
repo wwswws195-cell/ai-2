@@ -26,7 +26,15 @@
       "Bash(/e/node/npx --version)",
       "Bash(echo \"Task 1: complete \\(commits 19f2726..$\\(cd E:/claude && git rev-parse --short HEAD\\), review clean\\)\")",
       "Bash(echo \"Task 2: complete \\(commits 66fed88..$\\(cd E:/claude && git rev-parse --short HEAD\\), review clean\\)\")",
-      "Bash(C:/Users/wws/.claude/plugins/cache/claude-plugins-official/superpowers/6.0.3/skills/subagent-driven-development/scripts/task-brief \"E:/claude/docs/superpowers/plans/2026-06-21-ai-scheduler-implementation.md\" 3)"
+      "Bash(C:/Users/wws/.claude/plugins/cache/claude-plugins-official/superpowers/6.0.3/skills/subagent-driven-development/scripts/task-brief \"E:/claude/docs/superpowers/plans/2026-06-21-ai-scheduler-implementation.md\" 3)",
+      "Bash(echo \"Task 3: complete \\(commits 0e13a82..$\\(cd E:/claude && git rev-parse --short HEAD\\), review fix applied: mutation bug + expanded tests\\)\")",
+      "Bash(C:/Users/wws/.claude/plugins/cache/claude-plugins-official/superpowers/6.0.3/skills/subagent-driven-development/scripts/task-brief \"E:/claude/docs/superpowers/plans/2026-06-21-ai-scheduler-implementation.md\" 4)",
+      "Bash(npx jest *)",
+      "Bash(PATH=/e/node:__TRACKED_VAR__ npx jest __tests__/store.test.ts --no-cache)",
+      "Bash(echo \"Task 4: complete \\(commits 0381889..$\\(cd E:/claude && git rev-parse --short HEAD\\), review pass: latent race on rapid mutations noted, acceptable for v1\\)\")",
+      "Bash(C:/Users/wws/.claude/plugins/cache/claude-plugins-official/superpowers/6.0.3/skills/subagent-driven-development/scripts/task-brief \"E:/claude/docs/superpowers/plans/2026-06-21-ai-scheduler-implementation.md\" 5)",
+      "Bash(where node *)",
+      "Read(//c/Program Files/nodejs/**)"
     ]
   }
 }

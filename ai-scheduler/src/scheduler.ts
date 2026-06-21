@@ -1,5 +1,5 @@
 // src/scheduler.ts
-import { ScheduleItem, BlockedSlot, GenerateParams } from './types';
+import { ScheduleItem, BlockedSlot } from './types';
 import { generateId, getAvailableSlots } from './utils';
 import dayjs from 'dayjs';
 
@@ -18,7 +18,7 @@ export function fallbackSchedule(params: FallbackParams): ScheduleItem[] {
   const hourMatch = userInput.match(/(\d+)\s*(小时|小时半|个半小时|h|H)/);
   const minMatch = userInput.match(/(\d+)\s*(分钟|分|min|m)/);
   if (hourMatch) durationMinutes = parseInt(hourMatch[1]) * 60;
-  if (minMatch) durationMinutes = parseInt(minMatch[1]);
+  if (minMatch) durationMinutes += parseInt(minMatch[1]);
 
   // 从输入中提取活动名
   const activityPatterns = ['跑步', '健身', '阅读', '学习', '写作', '冥想', '瑜伽', '游泳', '散步', '练习', '工作', '打扫', '做饭', '购物', '开会', '休息'];
