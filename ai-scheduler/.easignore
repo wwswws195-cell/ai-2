@@ -1,0 +1,48 @@
+# EAS Build - files to ignore when uploading to EAS servers
+# EAS installs deps fresh on the build server
+
+node_modules/
+.expo/
+dist/
+web-build/
+.git/
+*.md
+*.log
+.gitignore
+.easignore
+
+# Build output and temp files
+build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# IDE
+.vscode/
+.idea/
+
+# Test files
+__tests__/
+*.test.ts
+*.test.tsx
+coverage/
+
+# TypeScript source maps
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docs
+docs/
+
+# Custom build scripts not needed on EAS
+build-apk.ps1
+eas-build-inspect/
+eas-build-inspect-pre/
+eas-build-log.txt
+eas-build-log-2.txt
