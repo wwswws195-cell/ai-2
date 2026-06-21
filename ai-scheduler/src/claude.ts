@@ -2,7 +2,7 @@
 import { GenerateParams, ScheduleItem, ScheduleInput } from './types';
 import { generateId } from './utils';
 
-const CLAUDE_API_URL = 'https://api.anthropic.com/v1/messages';
+const DEEPSEEK_API_URL = 'https://api.deepseek.com/v1/chat/completions';
 
 export async function generateSchedule(params: GenerateParams): Promise<ScheduleItem[]> {
   const { apiKey, userInput, blockedSlots, existingItems, startDate, endDate } = params;
@@ -25,40 +25,44 @@ export async function generateSchedule(params: GenerateParams): Promise<Schedule
 5. 时间格式 HH:mm (24小时制)，日期格式 YYYY-MM-DD
 6. title 使用简短中文`;
 
-  const response = await fetch(CLAUDE_API_URL, {
+  const response = await fetch(DEEPSEEK_API_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
+      'Authorization': `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
+      model: 'deepseek-chat',
       max_tokens: 4096,
-      system: systemPrompt,
-      messages: [{ role: 'user', content: userInput }],
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userInput },
+      ],
       tools: [
         {
-          name: 'create_schedule',
-          description: '创建日程安排',
-          input_schema: {
-            type: 'object',
-            properties: {
-              items: {
-                type: 'array',
+          type: 'function',
+          function: {
+            name: 'create_schedule',
+            description: '创建日程安排',
+            parameters: {
+              type: 'object',
+              properties: {
                 items: {
-                  type: 'object',
-                  properties: {
-                    title: { type: 'string', description: '活动名称 (简短中文)' },
-                    date: { type: 'string', description: '日期 YYYY-MM-DD' },
-                    startTime: { type: 'string', description: '开始时间 HH:mm' },
-                    endTime: { type: 'string', description: '结束时间 HH:mm' },
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      title: { type: 'string', description: '活动名称 (简短中文)' },
+                      date: { type: 'string', description: '日期 YYYY-MM-DD' },
+                      startTime: { type: 'string', description: '开始时间 HH:mm' },
+                      endTime: { type: 'string', description: '结束时间 HH:mm' },
+                    },
+                    required: ['title', 'date', 'startTime', 'endTime'],
                   },
-                  required: ['title', 'date', 'startTime', 'endTime'],
                 },
               },
+              required: ['items'],
             },
-            required: ['items'],
           },
         },
       ],
@@ -72,13 +76,20 @@ export async function generateSchedule(params: GenerateParams): Promise<Schedule
 
   const data = await response.json();
 
-  // 提取 tool_use 中的结构化结果
-  const toolBlock = data.content?.find((c: any) => c.type === 'tool_use');
-  if (!toolBlock?.input?.items || !Array.isArray(toolBlock.input.items)) {
+  // DeepSeek: 提取 tool_calls 中的结构化结果
+  const toolCall = data.choices?.[0]?.message?.tool_calls?.find(
+    (c: any) => c.function?.name === 'create_schedule'
+  );
+  if (!toolCall) {
     throw new Error('AI返回格式异常，请重试');
   }
 
-  return toolBlock.input.items.map((item: ScheduleInput) => ({
+  const args = JSON.parse(toolCall.function.arguments);
+  if (!args?.items || !Array.isArray(args.items)) {
+    throw new Error('AI返回格式异常，请重试');
+  }
+
+  return args.items.map((item: ScheduleInput) => ({
     id: generateId(),
     title: item.title,
     description: userInput,

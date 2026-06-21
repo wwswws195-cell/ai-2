@@ -9,18 +9,28 @@ describe('generateSchedule', () => {
     mockFetch.mockReset();
   });
 
-  it('parses valid Claude tool_use response', async () => {
+  it('parses valid DeepSeek tool_calls response', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({
-        content: [
-          { type: 'text', text: '好的，我来为您安排。' },
+        choices: [
           {
-            type: 'tool_use',
-            name: 'create_schedule',
-            input: {
-              items: [
-                { title: '晨跑', date: '2026-06-22', startTime: '07:00', endTime: '07:30' },
+            message: {
+              role: 'assistant',
+              content: '好的，我来为您安排。',
+              tool_calls: [
+                {
+                  id: 'call_001',
+                  type: 'function',
+                  function: {
+                    name: 'create_schedule',
+                    arguments: JSON.stringify({
+                      items: [
+                        { title: '晨跑', date: '2026-06-22', startTime: '07:00', endTime: '07:30' },
+                      ],
+                    }),
+                  },
+                },
               ],
             },
           },
@@ -63,7 +73,7 @@ describe('generateSchedule', () => {
   it('throws on unexpected response format', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      json: () => Promise.resolve({ content: [{ type: 'text', text: 'no tools' }] }),
+      json: () => Promise.resolve({ choices: [{ message: { content: 'no tools' } }] }),
     });
 
     await expect(generateSchedule({
