@@ -5,8 +5,21 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "ai-scheduler",
-    "platforms": ["android"],
-    "android": { "package": "com.aischeduler.app" },
-    "plugins": ["expo-router"]
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.aischeduler.app"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "15150198-227d-4e40-9d77-b1fc96cdd9f2"
+      }
+    },
+    "owner": "wws-znb"
   }
 }
