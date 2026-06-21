@@ -6,7 +6,10 @@ import { useStore } from '../../src/store';
 import { ScheduleCard } from '../../src/components/ScheduleCard';
 import { FAB } from '../../src/components/FAB';
 import { getToday } from '../../src/utils';
-import type { MarkedDates } from 'react-native-calendars/src/types';
+import type { Theme } from 'react-native-calendars';
+
+// Use inline type to avoid private path import
+type MarkedDates = Record<string, { selected?: boolean; selectedColor?: string; marked?: boolean; dotColor?: string }>;
 
 export default function CalendarScreen() {
   const scheduleItems = useStore((s) => s.scheduleItems);
