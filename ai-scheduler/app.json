@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "AI日程计划",
+    "slug": "ai-scheduler",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ai-scheduler",
+    "platforms": ["android"],
+    "android": { "package": "com.aischeduler.app" },
+    "plugins": ["expo-router"]
+  }
+}
