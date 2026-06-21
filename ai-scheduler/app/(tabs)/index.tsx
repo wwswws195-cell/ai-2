@@ -1,9 +1,5 @@
-import { Text, View } from 'react-native';
-
-export default function HomeScreen() {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>AI日程计划</Text>
-    </View>
-  );
+// app/(tabs)/index.tsx
+import { Redirect } from 'expo-router';
+export default function Index() {
+  return <Redirect href="/list" />;
 }
