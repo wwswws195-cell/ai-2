@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Read(//mnt/c/Users/wws/AppData/Roaming/**)",
+      "Bash(command -v claude)",
+      "Bash(ls -la \"/mnt/c/Users/wws/AppData/Local/Programs/\" 2>/dev/null | grep -i claude; ls -la \"/mnt/c/Program Files/\" 2>/dev/null | grep -i claude; ls -la \"/mnt/c/Program Files \\(x86\\)/\" 2>/dev/null | grep -i claude)",
+      "Bash(cmd.exe /c \"dir /b %LOCALAPPDATA%\")",
+      "Bash(findstr /i claude)",
+      "WebFetch(domain:claude.ai)",
+      "WebFetch(domain:github.com)",
+      "Read(//e//**)",
+      "Bash(cmd.exe /c \"cd /d E:\\\\claude && curl -L -o Claude-Setup.exe https://claude.ai/api/desktop/win32/x64/exe/latest/redirect\")",
+      "Bash(curl -L -o \"E:/claude/Claude-Setup.exe\" \"https://claude.ai/api/desktop/win32/x64/exe/latest/redirect\")",
+      "Bash(curl -sI \"https://claude.ai/api/desktop/win32/x64/exe/latest/redirect\")",
+      "Bash(curl -L -o \"E:/claude/Claude-Desktop-CN-Setup.exe\" \"https://github.com/Qiao-920/claude-desktop-cn/releases/latest/download/Claude-Desktop-CN-Setup-1.6.31.exe\")",
+      "Read(//c/Users/wws/.claude/**)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
