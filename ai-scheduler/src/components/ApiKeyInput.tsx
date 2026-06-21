@@ -10,7 +10,14 @@ export function ApiKeyInput() {
   const [showKey, setShowKey] = useState(false);
 
   const handleSave = () => {
-    setApiKey(value.trim());
+    const trimmed = value.trim();
+    if (!trimmed) {
+      // Don't save empty key — keep existing
+      setValue(apiKey);
+      setEditing(false);
+      return;
+    }
+    setApiKey(trimmed);
     setEditing(false);
   };
 
