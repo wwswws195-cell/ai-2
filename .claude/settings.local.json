@@ -18,7 +18,12 @@
       "Bash(git init *)",
       "Bash(git config *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(npx create-expo-app@latest ai-scheduler --template blank-typescript)",
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(/e/node/npm.cmd --version)",
+      "Bash(/e/node/npx --version)"
     ]
   }
 }
