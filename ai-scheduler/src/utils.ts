@@ -22,11 +22,12 @@ export function getToday(): string {
 
 /** 中文友好的日期展示 */
 export function getFriendlyDate(date: string): string {
-  const d = dayjs(date);
-  const today = dayjs();
-  if (d.isSame(today, 'day')) return '今天';
-  if (d.isSame(today.add(1, 'day'), 'day')) return '明天';
-  if (d.isSame(today.subtract(1, 'day'), 'day')) return '昨天';
+  const d = dayjs(date).startOf('day');
+  const today = dayjs().startOf('day');
+  const diffDays = d.diff(today, 'day');
+  if (diffDays === 0) return '今天';
+  if (diffDays === 1) return '明天';
+  if (diffDays === -1) return '昨天';
   return d.format('M月D日 dddd');
 }
 
