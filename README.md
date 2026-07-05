@@ -58,6 +58,12 @@ src/
 ├── types.ts         # TypeScript 类型定义
 ├── utils.ts         # 工具函数
 └── components/      # UI 组件
+    ├── ApiKeyInput.tsx
+    ├── BlockedSlotCard.tsx
+    ├── DayGroup.tsx
+    ├── EmptyState.tsx
+    ├── FAB.tsx
+    └── ScheduleCard.tsx
 ```
 
 ## License
